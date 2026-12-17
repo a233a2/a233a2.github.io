@@ -784,6 +784,13 @@ button {
   gap: 16px;
 }
 
+.bento-4 {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
 .bento-card {
   background: var(--bg-elevated);
   backdrop-filter: blur(14px);
@@ -1372,6 +1379,7 @@ button {
   }
 
   .bento-6,
+  .bento-4,
   .trust-grid,
   .dyno-pillars {
     grid-template-columns: repeat(2, 1fr);
@@ -1392,6 +1400,7 @@ button {
 
   .stats-strip,
   .bento-6,
+  .bento-4,
   .trust-grid,
   .dyno-pillars,
   .hw-strip {

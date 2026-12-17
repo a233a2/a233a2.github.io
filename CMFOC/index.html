@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#091529">
-  <meta name="description" content="CMFOC 3.1 双轴高精度 FOC 伺服与科研平台。原生贯通 CMFOC Studio v1.4 旗舰固件（225 W 高功率模式 / 全面调参与三大补偿 / CAN MIT / Wi-Fi）与 Simulink XCP V1.7 6 Mbaud 科研算法验证。">
+  <meta name="description" content="CMFOC 3.1 双轴高精度 FOC 伺服与科研平台。原生贯通 CMFOC Studio v1.4 旗舰固件（225 W 高功率模式 / 全面调参与三大补偿 / CAN MIT / Wi-Fi）与 Simulink 硬件支持包 V2.0（原生工具条 / 中文板级驱动库 / 6 Mbaud XCP 科研算法验证）。">
   <meta property="og:title" content="CMFOC 3.1 · 双轴高精度 FOC 伺服与科研平台">
-  <meta property="og:description" content="GD32F527 200 MHz · 225 W 满血模式 · CMFOC Studio v1.4 · Simulink XCP 6 Mbaud 科研利器 · 工业伺服双机对拖">
+  <meta property="og:description" content="GD32F527 200 MHz · 225 W 满血模式 · CMFOC Studio v1.4 · Simulink 硬件支持包 V2.0 · 工业伺服双机对拖">
   <meta property="og:image" content="assets/cmfoc31-hero-3d.webp">
   <title>CMFOC 3.1 · 双轴高精度 FOC 伺服与科研平台</title>
   <link rel="icon" href="assets/cmfoc-icon.webp" type="image/webp">
@@ -57,7 +57,7 @@
       <div class="container">
         <div class="hero-eyebrow">
           <span class="dot-live" aria-hidden="true"></span>
-          <span>三代硬核迭代 · CMFOC 3.1 六层沉金板 · 双生态开源就绪</span>
+          <span>三代硬核迭代 · CMFOC 3.1 六层沉金板 · Studio v1.4 &amp; Simulink 硬件支持包 V2.0</span>
         </div>
 
         <h1 class="hero-title">
@@ -66,7 +66,7 @@
         </h1>
 
         <p class="hero-sub">
-          一块掌心大小的工业级双路驱动板，原生贯通 <strong>CMFOC Studio v1.4</strong>、<strong>Simulink XCP 6 Mbaud</strong> 与<strong>伺服电机双机主动对拖支持</strong>。
+          一块掌心大小的工业级双路驱动板，原生贯通 <strong>CMFOC Studio v1.4</strong>、<strong>Simulink 硬件支持包 V2.0</strong> 与<strong>伺服电机双机主动对拖支持</strong>。
         </p>
 
         <div class="hero-ctas">
@@ -107,7 +107,7 @@
           </div>
           <div class="stat-item">
             <div class="stat-num">6<span>Mbaud</span></div>
-            <div class="stat-label">Simulink XCP · 26 路 1 kHz 算法验证</div>
+            <div class="stat-label">Simulink 支持包 V2 · 29 路 1 kHz 遥测</div>
           </div>
           <div class="stat-item">
             <div class="stat-num em">10–30<span>kHz</span></div>
@@ -242,16 +242,16 @@
       </div>
     </section>
 
-    <!-- 02: Native Simulink XCP V1.7 (Research & Algorithm Verification Powerhouse) -->
+    <!-- 02: Native Simulink Hardware Support Package V2.0 & XCP (Research Powerhouse) -->
     <section class="section section-line" id="simulink">
       <div class="container">
         <div class="section-header left reveal">
           <div>
             <div class="chapter-badge">
               <span class="chapter-num am">02</span>
-              <p class="kicker am">SIMULINK XCP V1.7 · 科研算法验证利器</p>
+              <p class="kicker am">SIMULINK 硬件支持包 V2.0 · 科研算法验证利器</p>
             </div>
-            <h2 class="heading">科研利器：一个 SLX 模型，<br>极速验证你的控制算法。</h2>
+            <h2 class="heading">科研利器：原生 Simulink 支持包，<br>拖块建模直跑 20 kHz 真机算法。</h2>
           </div>
           <a class="btn btn-repo-xcp" href="https://github.com/a233a2/CMFOC_XCP_Simulink" target="_blank" rel="noopener">
             访问 CMFOC_XCP_Simulink 仓库 ↗
@@ -259,46 +259,73 @@
         </div>
 
         <div class="reveal">
-          <div class="pill-tabs" role="tablist" aria-label="Simulink XCP 实测视图">
+          <div class="pill-tabs" role="tablist" aria-label="Simulink 硬件支持包与实测视图">
             <button class="pill-tab active" type="button" data-xcp="abz1k">6 Mbaud · 1 kHz 相电流</button>
+            <button class="pill-tab" type="button" data-xcp="library">中文板级驱动库 (V2.0)</button>
+            <button class="pill-tab" type="button" data-xcp="project">一键新建独立工程</button>
+            <button class="pill-tab" type="button" data-xcp="fastloop">20 kHz 快环算法区</button>
             <button class="pill-tab" type="button" data-xcp="dyno1200">1200 rpm / 2 A 对拖</button>
-            <button class="pill-tab" type="button" data-xcp="panel">单 SLX 外部模式面板</button>
             <button class="pill-tab" type="button" data-xcp="foc">双环 FOC 底层框图</button>
-            <button class="pill-tab" type="button" data-xcp="smo1k">SMO 无感 1 kHz 实测</button>
           </div>
         </div>
 
         <div class="split-stage reveal">
           <div class="media-stage light">
             <img id="xcp-img" src="assets/xcp-abz-1khz.webp" alt="Simulink XCP 6 Mbaud 1000 Hz A 相电流波形实测" loading="lazy">
-            <span class="zoom-chip">⤢ 点击放大波形</span>
+            <span class="zoom-chip">⤢ 点击放大波形与框图</span>
           </div>
 
           <div class="side-panel">
             <div>
               <h3 id="xcp-title">6 Mbaud · 1000 Hz 真机采波，算法效果立等可见</h3>
-              <p class="side-desc" id="xcp-desc">V1.7 升级 6 Mbaud 串口与 192 MHz 主频，26 路观测量按 1 kHz 实时回传 Simulink，仿真调通的算法直接上板实测对比。</p>
+              <p class="side-desc" id="xcp-desc">支持 CH343 6 Mbaud 高速 XCP 与 29 路 1 kHz 实时遥测，仿真调通的算法直接一键编译下板实测对照。</p>
             </div>
 
             <div class="key-points">
               <div class="key-point">
-                <strong>免啃底层外设，专注论文与控制算法</strong>
-                <span>在 Simulink 里直接替换观测器、ADRC、滑模或电流环，一键生成 20 kHz C 代码下板。</span>
+                <strong>像官方支持包一样：原生工具条 + 中文驱动库</strong>
+                <span>在 Simulink 顶部提供 CMFOC 3.1 专属菜单，拖拽 ADC / ABZ / PWM / AS5600 / LED 块双击中文配参。</span>
               </div>
               <div class="key-point">
-                <strong>仿真—实机同一 SLX，在线调参秒级对比</strong>
-                <span>离线仿真与 XCP 外部模式同屏无缝切换，运行中实时改增益、给加载、录真机数据。</span>
+                <strong>一键新建独立 SLX，专注你的论文与控制算法</strong>
+                <span>执行 CMFOC_New 即刻生成个人工程，支持 10/20 kHz ADC 中断调度、1 kHz 面板与在线参数热改。</span>
               </div>
               <div class="key-point">
-                <strong>双伺服对拖 + 有感/无感双主线开源</strong>
-                <span>单板即具备可编程主动负载，极大幅度缩短高校科研与电驱算法验证周期。</span>
+                <strong>ABZ 有感 &amp; SMO 无感统一固件 · 离线无缝切真机</strong>
+                <span>一份固件双主线自由切换，Normal 自动走仿真端口、代码生成直通底层驱动，大幅压缩科研验证周期。</span>
               </div>
             </div>
 
             <a class="btn btn-primary" href="https://github.com/a233a2/CMFOC_XCP_Simulink/releases" target="_blank" rel="noopener">
-              下载 XCP V1.7 科研工程 ↗
+              下载 V2.0 支持包与 V1.7 实机包 ↗
             </a>
           </div>
+        </div>
+
+        <div class="bento-4 reveal">
+          <article class="bento-card">
+            <span class="bento-ver am">V2.0 工具条</span>
+            <h3>Simulink 顶部专属菜单</h3>
+            <p>无需改动 MATLAB 安装目录，顶部直达例程切换、硬件库、仿真/外部模式与一键构建下载。</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-ver">5 大板级驱动块</span>
+            <h3>双击弹出中文配参框</h3>
+            <p>Board ADC / ABZ / PWM / LED / AS5600 融入库浏览器，Normal 走仿真、生成代码直调驱动。</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-ver em">Beta.7 独立工程</span>
+            <h3>CMFOC_New 自由建算法</h3>
+            <p>独立目录生成 SLX 与 PreRUN.m，支持单轴 10/20 kHz ADC 快环、独立 ARM 构建与在线调参。</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-ver am">一行命令装完</span>
+            <h3>CMFOC_Install 开箱即用</h3>
+            <p>无需安装 C2000 支持包，一句命令注册硬件库、工具条与 ABZ/SMO 统一固件双主线例程。</p>
+          </article>
         </div>
       </div>
     </section>
@@ -451,7 +478,7 @@
                   </tr>
                   <tr>
                     <td>官方扩展生态</td>
-                    <td>双路 DE-15 ABZ 差分转接板 · ESP32-C3 Wi-Fi 无线调试板 · 散热开槽外壳 · EIDE 4.1 工程 · Simulink XCP V1.7</td>
+                    <td>双路 DE-15 ABZ 差分转接板 · ESP32-C3 Wi-Fi 无线调试板 · 散热开槽外壳 · EIDE 4.1 工程 · Simulink 硬件支持包 V2.0 (原生工具条 + 中文驱动库 + 6 Mbaud XCP)</td>
                   </tr>
                 </tbody>
               </table>
@@ -462,7 +489,7 @@
                 <div class="cmd-tabs">
                   <button class="cmd-tab active" type="button" data-cmd="fw">固件编译烧录</button>
                   <button class="cmd-tab" type="button" data-cmd="studio">运行与打包 Studio</button>
-                  <button class="cmd-tab" type="button" data-cmd="xcp">Simulink XCP 离线检查</button>
+                  <button class="cmd-tab" type="button" data-cmd="xcp">Simulink V2.0 快速上手</button>
                 </div>
                 <button class="copy-mini" type="button" id="copy-cmd-btn">复制命令</button>
               </div>

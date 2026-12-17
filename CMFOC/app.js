@@ -109,32 +109,37 @@
     rafId = requestAnimationFrame(render);
   }
 
-  /* ---------------- 1. Simulink XCP V1.7 Switcher ---------------- */
+  /* ---------------- 1. Simulink Hardware Support Package V2.0 & XCP Switcher ---------------- */
   const XCP_VIEWS = {
     abz1k: {
       src: "assets/xcp-abz-1khz.webp",
       title: "6 Mbaud · 1000 Hz 真机采波，算法效果立等可见",
-      desc: "V1.7 升级 6 Mbaud 串口与 192 MHz 主频，26 路观测量按 1 kHz 实时回传 Simulink，仿真调通的算法直接上板实测对比。",
+      desc: "支持 CH343 6 Mbaud 高速 XCP 与 29 路 1 kHz 实时遥测，仿真调通的算法直接一键编译下板实测对照。",
+    },
+    library: {
+      src: "assets/xcp-v2-library.webp",
+      title: "CMFOC31_lib · 原生中文板级驱动与 29 路信号库",
+      desc: "注册进 Simulink Library Browser：包含 12 个 1 kHz 遥测解析块、5 个 20 kHz 快环接口与 ADC / ABZ / PWM / LED / AS5600 五大中文配参驱动块。",
+    },
+    project: {
+      src: "assets/xcp-v2-project.webp",
+      title: "CMFOC_New · 一键新建个人独立双速率算法工程",
+      desc: "无需改动官方例程，在独立目录生成专属 SLX 与 PreRUN.m，支持 10/20 kHz ADC 硬件中断调度、1 kHz 监控面板与在线参数热改。",
+    },
+    fastloop: {
+      src: "assets/xcp-v2-fast.webp",
+      title: "20 kHz 快环用户算法区 · Normal 仿真与真机一套接线",
+      desc: "双击 Fast 即可直接替换自己的控制算法并拖拽板级 ADC / ABZ 模块，离线走仿真输入、编译代码直连 GD32F527 底层外设。",
     },
     dyno1200: {
       src: "assets/xcp-dyno-1200rpm.webp",
       title: "1200 rpm · M2 分级 1 A / 2 A 双伺服主动对拖",
       desc: "双台 200 W 工业伺服刚性联轴对拖：2 A 制动档稳态 1200.01 rpm，瞬态加载跌落 1184.48 rpm 即刻拉回，抗扰验证一目了然。",
     },
-    panel: {
-      src: "assets/xcp-panel.webp",
-      title: "单 SLX 外部模式面板 · 仿真与真机一屏切换",
-      desc: "打开 CM31_M1_XCP.slx 即可在离线仿真、虚拟对象与实机对拖间一键切换，实时回读转速、ABZ 计数、dq 电流与母线电压。",
-    },
     foc: {
       src: "assets/xcp-foc-model.webp",
-      title: "模型底层 20 kHz 双环 FOC 框图（所改即所烧）",
-      desc: "清晰分层的 Clarke → Park → 速度/电流双 PI → 逆 Park → SVPWM 中文框图，直接替换为你的论文算法即可自动生成 C 代码。",
-    },
-    smo1k: {
-      src: "assets/xcp-smo-1khz.webp",
-      title: "SMO 无感控制独立主线 · 6 Mbaud 1000 Hz 实测",
-      desc: "同步提供 M1 强拖启动与 SMO 无感例程，1200 rpm / 2 A 对拖负载下 1 kHz 实测相电流干净光滑，方便无感观测器对比。",
+      title: "ABZ 有感 & SMO 无感统一固件 · 双环 FOC 底层框图",
+      desc: "清晰分层的 Clarke → Park → 速度/电流双 PI → 逆 Park → SVPWM 中文框图，修改算法后通过工具条一键构建与下载。",
     },
   };
 
@@ -353,11 +358,12 @@ powershell -ExecutionPolicy Bypass -File .\\host\\run_studio.ps1
 
 # 打包免安装单文件 Windows 可执行程序
 powershell -ExecutionPolicy Bypass -File .\\tools\\package_studio.ps1`,
-    xcp: `% MATLAB R2024b — 无需接板即可运行离线闭环检查
-addpath('models')
-validate_normal(600)
-open_system('CM31_M1_XCP')
-cm31_mode('normal')`,
+    xcp: `% MATLAB R2024b — 一行命令安装 CMFOC 3.1 硬件支持包 V2.0
+CMFOC_Install('COM10')
+
+% 打开有感 / 无感离线仿真，或一键新建独立算法工程
+CMFOC_Open('ABZ', 'normal')
+CMFOC_New('D:\\MyExperiments\\ScopeLab\\ScopeLab.slx')`,
   };
 
   const cmdPre = document.getElementById("cmd-pre");
